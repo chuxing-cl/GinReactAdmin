@@ -2,9 +2,11 @@ import { getDashboardOverview } from './mock/api.js';
 
 const app = document.querySelector('#app');
 
-function metricCard(metric) {
+function metricCard(metric, index) {
   return `
-    <article class="metric-card">
+    <article class="metric-card glass-card" style="--delay: ${index * 80}ms">
+      <div class="card-corner card-corner--tl"></div>
+      <div class="card-corner card-corner--br"></div>
       <div class="metric-card__top">
         <span>${metric.label}</span>
         <i>${metric.hint}</i>
@@ -39,15 +41,26 @@ function moduleItem(item) {
   `;
 }
 
+function chartBars() {
+  return Array.from({ length: 28 }, (_, index) => {
+    const height = 30 + ((index * 19 + 11) % 58);
+    return `<i style="height: ${height}%; --delay: ${index * 26}ms"></i>`;
+  }).join('');
+}
+
 function renderLayout(data) {
   app.innerHTML = `
     <main class="admin-shell">
+      <div class="ambient ambient--one" aria-hidden="true"></div>
+      <div class="ambient ambient--two" aria-hidden="true"></div>
+      <div class="ambient ambient--three" aria-hidden="true"></div>
+
       <aside class="sidebar">
         <div class="brand">
           <span class="brand__mark">玄</span>
           <div>
             <strong>GinReactAdmin</strong>
-            <small>国风科技蓝</small>
+            <small>Qing Lan Console</small>
           </div>
         </div>
 
@@ -77,31 +90,46 @@ function renderLayout(data) {
         <section class="sidebar-card">
           <span>云纹护航</span>
           <strong>安全等级 A+</strong>
-          <p>接口、权限、日志状态均在守护中。</p>
+          <p>权限、审计、接口状态均在青鸾守护中。</p>
         </section>
       </aside>
 
       <section class="main-panel">
         <header class="topbar">
-          <div>
+          <div class="topbar__title">
             <span class="eyebrow">山河中枢 · 管理首页</span>
             <h1>${data.user.greeting}</h1>
           </div>
-          <div class="profile">
-            <span>${data.user.role}</span>
-            <strong>${data.user.name}</strong>
+
+          <label class="search-box" aria-label="全局搜索">
+            <span>⌘</span>
+            <input type="search" placeholder="搜索用户、权限、日志..." />
+          </label>
+
+          <div class="topbar__actions">
+            <button class="icon-button" aria-label="通知中心">铃</button>
+            <div class="profile">
+              <span>${data.user.role}</span>
+              <strong>${data.user.name}</strong>
+            </div>
           </div>
         </header>
 
         <section class="content">
-          <section class="hero-card">
-            <div>
-              <span class="eyebrow">QING LAN CONSOLE</span>
+          <section class="hero-card glass-card">
+            <div class="hero-card__copy">
+              <span class="eyebrow">QING LAN COMMAND CENTER</span>
               <h2>以蓝为幕，以纹为阵</h2>
-              <p>这里先用 mock 数据搭建后台管理首页骨架，后续可以平滑替换为 Gin 后端接口。</p>
+              <p>现代后台驾驶舱：深海渐变、磨砂玻璃、抽象云纹、轻量 3D 动效。当前接口使用 mock 数据，后续可平滑替换为 Gin API。</p>
+              <div class="hero-tags">
+                <span>Mock API</span>
+                <span>Glass UI</span>
+                <span>Console Layout</span>
+              </div>
             </div>
             <div class="hero-orb" aria-hidden="true">
               <span></span>
+              <i></i>
             </div>
           </section>
 
@@ -110,7 +138,7 @@ function renderLayout(data) {
           </section>
 
           <section class="dashboard-grid">
-            <article class="panel panel--large">
+            <article class="panel panel--large glass-card">
               <div class="panel__head">
                 <div>
                   <span class="eyebrow">流量态势</span>
@@ -119,14 +147,12 @@ function renderLayout(data) {
                 <button>查看明细</button>
               </div>
               <div class="wave-chart" aria-label="模拟访问趋势图">
-                ${Array.from({ length: 28 }, (_, index) => {
-                  const height = 28 + ((index * 17) % 54);
-                  return `<i style="height: ${height}%"></i>`;
-                }).join('')}
+                <div class="wave-chart__line"></div>
+                ${chartBars()}
               </div>
             </article>
 
-            <article class="panel">
+            <article class="panel glass-card">
               <div class="panel__head">
                 <div>
                   <span class="eyebrow">快捷入口</span>
@@ -138,7 +164,7 @@ function renderLayout(data) {
               </div>
             </article>
 
-            <article class="panel">
+            <article class="panel glass-card">
               <div class="panel__head">
                 <div>
                   <span class="eyebrow">模块状态</span>
@@ -150,7 +176,7 @@ function renderLayout(data) {
               </ul>
             </article>
 
-            <article class="panel panel--large">
+            <article class="panel panel--large glass-card">
               <div class="panel__head">
                 <div>
                   <span class="eyebrow">实时动态</span>
